@@ -367,7 +367,7 @@ SUMMARY       : Computer Science Engineering graduate with a specialization in C
                     break;
 
                 case 'resume':
-                    outputLine(`Accessing resume file at: <a href="https://dmj.one/resume/astha-chandel" target="_blank" style="color: var(--accent-cyan); text-decoration: underline;">dmj.one/resume/astha-chandel</a>`);
+                    outputLine(`Accessing resume file at: <a href="resume.jpg" target="_blank" style="color: var(--accent-cyan); text-decoration: underline;">resume.jpg</a>`);
                     break;
 
                 case 'linkedin':
