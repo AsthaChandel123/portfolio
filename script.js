@@ -153,6 +153,26 @@ const projectsData = [
         langColor: "#083fa6",
         githubUrl: "https://github.com/AsthaChandel123/asthachandel123",
         tags: ["Profile Index", "Markdown Docs"]
+    },
+    {
+        name: "agriculture-crop-prices",
+        title: "AgroMarket Crop Price Tracker",
+        desc: "A full-stack agricultural portal tracking machinery deployment rents and forecasting real-time mandi crop prices with ML analytics for rural empowerment.",
+        category: "web",
+        lang: "Python",
+        langColor: "#3572A5",
+        githubUrl: "https://github.com/AsthaChandel123/agriculture-crop-prices",
+        tags: ["Agriculture AI", "Django", "Machine Learning", "Mandi Analytics", "Bootstrap"]
+    },
+    {
+        name: "encrypted-voting-system",
+        title: "Cryptographic Voting Shield",
+        desc: "A secure, end-to-end verifiable encrypted voting system. Employs RSA/Paillier homomorphic encryption and zero-knowledge proofs to safeguard voter anonymity.",
+        category: "security",
+        lang: "Python",
+        langColor: "#3572A5",
+        githubUrl: "https://github.com/AsthaChandel123/encrypted-voting-system",
+        tags: ["Homomorphic Encryption", "Zero-Knowledge Proofs", "Cybersecurity", "Python", "Anonymity Protocols"]
     }
 ];
 
@@ -301,20 +321,21 @@ const initTerminal = () => {
                     outputLine(`SYSTEM RECORD: ASTHA CHANDEL
 =============================================
 CLASS         : B.Tech CSE (Cyber Security Spec)
-ROLE          : Cybersecurity Professional & AI Engineer
-LOCATION      : Himachal Pradesh, India
-RESUME VECTOR : https://dmj.one/resume/astha-chandel
-BIO VECTOR    : Aspiring Cybersecurity Professional | AI Engineer | Student. 
-                Fuses complex scheduling heuristics with threat logs.
+ROLE          : Aspiring Full Stack Web Developer & Security Analyst
+LOCATION      : Bilaspur, Himachal Pradesh, India
+EMAIL         : asthachandel707@gmail.com
+SUMMARY       : Computer Science Engineering graduate with a specialization in Cyber Security.
+                Passionate about building secure, scalable, and user-friendly web applications
+                through clean code and effective problem-solving.
 =============================================`);
                     break;
 
                 case 'skills':
                     outputLine(`CORE MATRIX SKILLS:
 ---------------------------------------------
-[SECURITY]  - PQC Cryptography, CP-SAT/MILP Scheduling, MPLS/SD-WAN Anomaly Detection, Conformal Risk Controls, RBAC.
-[AI/ML]     - PyTorch, Deep Learning, Spatial Statistics, Image Retrieval, Time-series Forecasting.
-[DEV_STACK] - Python, TypeScript, React 19, TailwindCSS, Firebase, OpenMP.
+[LANGUAGES] - HTML, CSS, JavaScript, React.js, Python, Node.js, Django, SQL, Bootstrap.
+[SECURITY]  - Cybersecurity, Cryptographic Systems, Zero-Knowledge Verification.
+[INTERESTS] - Emerging Tech, Exploring Cultural Experiences, Music, Travel.
 ---------------------------------------------`);
                     break;
 
@@ -553,9 +574,35 @@ const initThemeToggle = () => {
     });
 };
 
+// ==========================================
+// 6. About Section Tab Switcher
+// ==========================================
+const initAboutTabs = () => {
+    const tabButtons = document.querySelectorAll('.about-tab-btn');
+    const tabPanes = document.querySelectorAll('.about-tab-pane');
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab');
+
+            // Deactivate all buttons & panes
+            tabButtons.forEach(b => b.classList.remove('active'));
+            tabPanes.forEach(p => p.classList.remove('active'));
+
+            // Activate current
+            btn.classList.add('active');
+            const activePane = document.getElementById(`tab-${targetTab}`);
+            if (activePane) {
+                activePane.classList.add('active');
+            }
+        });
+    });
+};
+
 // Initialize all features on load
 window.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
+    initAboutTabs();
     initMatrixRain();
     initTerminal();
     initProjects();
