@@ -1115,6 +1115,7 @@ html[data-theme="dark"] .sun-icon {
     display: flex;
     flex-direction: column;
     height: 100%;
+    cursor: pointer;
 }
 
 .project-card-header {
@@ -1226,11 +1227,12 @@ html[data-theme="dark"] .sun-icon {
 
 .modal-content {
     width: 100%;
-    max-width: 650px;
-    background: #0d1222;
-    border: 1px solid var(--border-cyan);
+    max-width: 600px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: var(--border-radius-lg);
-    box-shadow: 0 20px 50px rgba(0, 240, 255, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
     position: relative;
     z-index: 1001;
     overflow: hidden;
@@ -1247,46 +1249,60 @@ html[data-theme="dark"] .sun-icon {
 
 .modal-header {
     padding: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .modal-title {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a !important;
 }
 
 .modal-close {
     background: none;
     border: none;
-    color: var(--text-muted);
+    outline: none;
     font-size: 1.5rem;
+    color: #64748b !important;
     cursor: pointer;
     transition: var(--transition-smooth);
 }
 
 .modal-close:hover {
-    color: var(--accent-red);
+    color: #0f172a !important;
 }
 
 .modal-body {
     padding: 24px;
     overflow-y: auto;
+    flex-grow: 1;
 }
 
 .modal-desc {
-    color: var(--text-secondary);
+    font-size: 0.95rem;
+    color: #334155 !important;
+    line-height: 1.6;
     margin-bottom: 20px;
-    font-size: 1rem;
 }
 
 .modal-section-title {
-    font-size: 0.9rem;
     font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
     text-transform: uppercase;
-    color: var(--accent-cyan);
-    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+    color: #475569 !important;
+    margin-bottom: 12px;
+    margin-top: 24px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+    padding-bottom: 6px;
+}
+
+.modal-section-title:first-child {
+    margin-top: 0;
 }
 
 .modal-tags {
@@ -1297,20 +1313,21 @@ html[data-theme="dark"] .sun-icon {
 }
 
 .modal-tag {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
     padding: 4px 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    color: var(--text-secondary);
+    border-radius: var(--border-radius-sm);
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
 }
 
 .modal-footer {
     padding: 20px 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    background: #f8fafc;
 }
 
 /* Contact Section */

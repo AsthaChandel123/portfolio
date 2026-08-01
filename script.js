@@ -2,136 +2,149 @@
 // Astha Chandel Portfolio Core Logic
 // ==========================================
 
-// Projects Dataset containing all 15 repositories
+// Projects Dataset containing all 17 repositories
 const projectsData = [
     {
         name: "samay",
         title: "SAMAY (pqcsched)",
-        desc: "Provably optimal phased scheduling for post-quantum cryptographic (PQC) migration. Utilizes CP-SAT/MILP & matheuristics with CycloneDX CBOM ingest for scheduling security upgrades.",
+        desc: "SAMAY (pqcsched): provably optimal phased scheduling for post-quantum cryptographic migration, and an honest study of when it beats greedy. CP-SAT/MILP + matheuristic, CycloneDX CBOM ingest, synthetic benchmark, reproducible paper. Apache-2.0.",
         category: "security",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/samay",
+        homepage: null,
         tags: ["Post-Quantum Cryptography", "MILP Optimization", "CycloneDX CBOM", "CP-SAT Solver", "Risk Management"]
     },
     {
         name: "bah2026-ps13",
         title: "NETRA NOC Copilot",
-        desc: "An air-gapped, fully-offline predictive Network Operations Center (NOC) copilot for SD-WAN/MPLS networks. Forecasts failures using local LLM explanations and SHAP models.",
+        desc: "NETRA - an air-gapped, fully-offline predictive NOC copilot for SD-WAN/MPLS. Forecasts network failures before impact, explains the root cause (local LLM + SHAP), and recommends fixes. 43-method predictive ensemble, zero cloud/egress, runs on a plain CPU.",
         category: "security",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps13",
+        homepage: null,
         tags: ["SD-WAN", "MPLS Networks", "Anomaly Detection", "Local LLM", "SHAP Explanations", "Network Telemetry"]
     },
     {
         name: "praman",
         title: "Praman Grounded Claim Verifier",
-        desc: "An on-premise, CPU-only, Indic-first grounded-claim verifier. Features distribution-free risk control (conformal risk control) and regulator-ready audit trails for compliance.",
+        desc: "On-prem, CPU-only, Indic-first grounded-claim verifier with distribution-free risk control (conformal) and a regulator-ready audit trail.",
         category: "security",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/praman",
+        homepage: null,
         tags: ["Conformal Risk Control", "On-Premises AI", "Indic Languages", "Audit Trails", "Fact Verification"]
     },
     {
         name: "react-fullstack-resume-builder-capstone",
         title: "Saathi Resume Builder",
-        desc: "A conversational resume builder (Gemma 3 + Gemini 2.5) featuring an employer 9-agent screening pipeline and Bridge trust layer. Adheres to WCAG 2.2 AAA standards.",
+        desc: "Conversational resume builder (Saathi: Gemma 3 + Gemini 2.5 backup, no regex) with employer 9-agent screening pipeline and Bridge trust layer. WCAG 2.2 AAA. React 19, TypeScript, Firebase, Tailwind 4.",
         category: "web",
         lang: "TypeScript",
         langColor: "#3178c6",
         githubUrl: "https://github.com/AsthaChandel123/react-fullstack-resume-builder-capstone",
+        homepage: "https://astha-capstone.dmj.one",
         tags: ["React 19", "TypeScript", "Gemma 3", "Multi-Agent Systems", "Tailwind 4", "Firebase", "Accessibility"]
     },
     {
         name: "edunotes-portal",
         title: "Edunotes Secure Portal",
-        desc: "A premium educational notes sharing portal with Role-Based Access Control (RBAC), attendance trackers, and an AI study assistant powered by Google Gemini 3.1.",
+        desc: "A premium educational portal with RBAC, attendance tracking, secure notes sharing, and an intelligent AI study assistant powered by Google Gemini 3.1.",
         category: "web",
         lang: "JavaScript",
         langColor: "#f1e05a",
         githubUrl: "https://github.com/AsthaChandel123/edunotes-portal",
+        homepage: "https://github.com/AsthaChandel123/edunotes-portal",
         tags: ["React", "Node.js", "Express", "RBAC Security", "Gemini AI", "NoSQL Databases"]
     },
     {
         name: "bah2026-ps1",
         title: "Geospatial Heat Mitigation AI",
-        desc: "Physics-informed, multi-satellite geospatial AI/ML for urban heat stress. Maps heat hotspots, attributes environmental drivers, and optimizes urban cooling interventions.",
+        desc: "Physics-informed, multi-satellite geospatial AI/ML for urban heat: maps heat-stress hotspots, attributes the drivers, and optimizes cooling interventions with per-site °C reduction. It is powered by Google Earth Engine server-side compute. ISRO Bharatiya Antariksh Hackathon 2026 (PS-1).",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps1",
+        homepage: null,
         tags: ["Geospatial AI", "Google Earth Engine", "ISRO Datasets", "SHAP", "Land Surface Temperature"]
     },
     {
         name: "bah2026-ps5",
         title: "Climate Digital Twin of India",
-        desc: "An AI-powered Digital Twin of India's Climate. Fuses 40+ satellite, ground & reanalysis datasets via a multi-method AI ensemble (ConvLSTM/PyTorch) for near-real-time metrics.",
+        desc: "AI-powered Digital Twin of India's Climate (ISRO BAH 2026 – PS5). Fuses 40+ satellite, ground & reanalysis datasets via a multi-method AI ensemble for near-real-time rainfall/temperature, O(1) edge serving, an interactive MapLibre + deck.gl map, and a what-if scenario engine. Pilot: Marathwada.",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps5",
+        homepage: null,
         tags: ["ConvLSTM", "PyTorch", "Climate Modeling", "Deck.gl", "Earth Observation", "Ensemble Learning"]
     },
     {
         name: "bah2026-ps7",
         title: "Exoplanet Transit Vetting AI",
-        desc: "AI pipeline that detects and classifies exoplanet transits in noisy TESS light curves. Implements BLS/TLS search, 15 astrophysical tests, and calibrated XGBoost classifiers.",
+        desc: "AI pipeline that detects and classifies exoplanet transits in noisy TESS light curves - BLS/TLS search, 15 astrophysical vetting tests, a calibrated transit / eclipsing-binary / blend / other ML ensemble, and Bayesian fitting of period, depth & duration with uncertainties, plus one-page vetting sheets and a 3-page report. (BAH 2026 PS7)",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps7",
+        homepage: null,
         tags: ["Exoplanets", "NASA TESS Curves", "Light Curves", "XGBoost", "Kepler", "Gaia Data"]
     },
     {
         name: "bah2026-ps9",
         title: "Shack-Hartmann Wavefront Sensor",
-        desc: "Fast Shack-Hartmann wavefront sensor pipeline for real-time wavefront reconstruction, atmospheric turbulence characterization (Fried parameter), and deformable-mirror control.",
+        desc: "Fast Shack-Hartmann wavefront sensor pipeline: real-time wavefront reconstruction, atmospheric turbulence characterization (Fried parameter r0, coherence time τ0), and deformable-mirror actuator maps with inter-actuator coupling. Self-contained C real-time core (~0.3 ms/frame) + Python toolkit. ISRO BAH 2026 - Problem Statement 9.",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps9",
+        homepage: null,
         tags: ["Signal Processing", "Zernike Polynomials", "OpenMP Optimization", "AVX2 SIMD", "Deformable Mirrors"]
     },
     {
         name: "bah2026-ps11",
         title: "Cross-Modal Satellite Retriever",
-        desc: "Fuses optical, multispectral, and SAR satellite imagery in a shared embedding space. Uses foundation backbones, per-modality whitening, and FAISS O(1) matching.",
+        desc: "Cross-modal satellite image retrieval (optical · multispectral · SAR) in a shared embedding space with foundation backbones, per-modality whitening, FAISS O(1)-style retrieval, k-reciprocal re-rank, and F1@5/@10 evaluation. ISRO BAH 2026 Problem Statement 11.",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps11",
+        homepage: null,
         tags: ["Cross-Modal Embeddings", "SAR Radar", "FAISS Search", "Satellite Retrieval", "Remote Sensing"]
     },
     {
         name: "bah2026-p15",
         title: "Solar Flare Aditya-L1 Forecasting",
-        desc: "Forecasts solar flares from Aditya-L1 satellite data (SoLEXS/HEL1OS X-rays). Fuses with global satellites using CUSUM streaming algorithms for space weather tracking.",
+        desc: "Nowcasting & forecasting of solar flares from ISRO Aditya-L1 (SoLEXS soft + HEL1OS hard X-rays), fused with 50+ global satellites for cross-validation & gap-filling. O(1) streaming detection (CUSUM + Poisson-FOCuS), Neupert-effect lead-time forecasting, offline dashboard, and a Cloudflare-edge real-time pipeline. ISRO BAH 2026 PS-15.",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-p15",
+        homepage: null,
         tags: ["Space Weather", "Aditya-L1", "Time Series Forecasting", "CUSUM Stream", "Aditya Observations"]
     },
     {
         name: "bah2026-ps3",
         title: "Air Quality Geospatial-ML",
-        desc: "Cloud-native geospatial-ML platform for India. Fuses Sentinel-5P and MAIAC satellite metrics to estimate surface air quality and identify HCHO chemical hotspots.",
+        desc: " Cloud-native geospatial-ML platform for India: fuses satellite (Sentinel-5P HCHO, MAIAC AOD), reanalysis & ground-station data to estimate surface air quality (CPCB NAQI) and detect HCHO hotspots with fire-transport attribution. BAH2026 PS-3.",
         category: "ai",
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/bah2026-ps3",
+        homepage: null,
         tags: ["Air Quality Index", "Sentinel-5P", "MAIAC AOD", "HCHO Detection", "Python Data Science"]
     },
     {
         name: "dmjone",
         title: "DMJ Education Portal Frontend",
-        desc: "Vibrant educational workspace frontend for dmj's student education initiative, providing rich access to digital study tools and guides.",
+        desc: "Join a vibrant digital realm where students explore, learn, and grow. The frontend of dmj's education initiative is a world of accessible knowledge, powered by technology.",
         category: "web",
         lang: "HTML",
         langColor: "#e34c26",
         githubUrl: "https://github.com/AsthaChandel123/dmjone",
+        homepage: "https://dmj.one/",
         tags: ["HTML5", "CSS3", "Frontend Assets", "Responsive Structure"]
     },
     {
@@ -142,6 +155,7 @@ const projectsData = [
         lang: "PHP",
         langColor: "#4F5D95",
         githubUrl: "https://github.com/AsthaChandel123/Clinic-Management-System",
+        homepage: null,
         tags: ["PHP", "SQL Databases", "Patient Workflows", "Backend Panels"]
     },
     {
@@ -152,6 +166,7 @@ const projectsData = [
         lang: "Markdown",
         langColor: "#083fa6",
         githubUrl: "https://github.com/AsthaChandel123/asthachandel123",
+        homepage: null,
         tags: ["Profile Index", "Markdown Docs"]
     },
     {
@@ -162,6 +177,7 @@ const projectsData = [
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/agriculture-crop-prices",
+        homepage: null,
         tags: ["Agriculture AI", "Django", "Machine Learning", "Mandi Analytics", "Bootstrap"]
     },
     {
@@ -172,6 +188,7 @@ const projectsData = [
         lang: "Python",
         langColor: "#3572A5",
         githubUrl: "https://github.com/AsthaChandel123/encrypted-voting-system",
+        homepage: null,
         tags: ["Homomorphic Encryption", "Zero-Knowledge Proofs", "Cybersecurity", "Python", "Anonymity Protocols"]
     }
 ];
@@ -187,147 +204,95 @@ const initMatrixRain = () => {
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
 
-    // Characters array (binary & hex cipher elements)
     const characters = '0101010101ABCDEFUX%@$#&+*'.split('');
     const fontSize = 16;
     let columns = Math.floor(width / fontSize);
 
-    // Track drop positions
     const drops = [];
     for (let i = 0; i < columns; i++) {
-        drops[i] = Math.random() * -100; // Random starting offsets
+        drops[i] = Math.random() * -100;
     }
 
     const draw = () => {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-
-        // Semi-transparent background depending on theme to leave trails
         ctx.fillStyle = isDark ? 'rgba(6, 9, 19, 0.08)' : 'rgba(248, 250, 252, 0.08)';
         ctx.fillRect(0, 0, width, height);
 
         ctx.font = fontSize + 'px monospace';
 
         for (let i = 0; i < drops.length; i++) {
-            // Select random character
             const text = characters[Math.floor(Math.random() * characters.length)];
-            
-            // Draw character
             const x = i * fontSize;
             const y = drops[i] * fontSize;
 
-            // Vary drops colors slightly based on active theme
             if (isDark) {
                 if (Math.random() > 0.98) {
-                    ctx.fillStyle = '#bd00ff'; // Purple splash
+                    ctx.fillStyle = '#bd00ff';
                 } else {
-                    ctx.fillStyle = 'rgba(0, 240, 255, 0.4)'; // Cyan trail
+                    ctx.fillStyle = 'rgba(0, 240, 255, 0.4)';
                 }
             } else {
                 if (Math.random() > 0.98) {
-                    ctx.fillStyle = 'rgba(124, 58, 237, 0.2)'; // Muted purple splash
+                    ctx.fillStyle = 'rgba(124, 58, 237, 0.2)';
                 } else {
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.07)'; // Muted slate trail
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.07)';
                 }
             }
 
             ctx.fillText(text, x, y);
 
-            // Reset drops when they reach bottom
             if (y > height && Math.random() > 0.975) {
                 drops[i] = 0;
             }
-
             drops[i]++;
         }
     };
 
-    let intervalId = setInterval(draw, 33);
+    setInterval(draw, 33);
 
-    // Handle Resize
     window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         columns = Math.floor(width / fontSize);
-        
-        drops.length = 0;
-        for (let i = 0; i < columns; i++) {
-            drops[i] = Math.random() * -100;
-        }
     });
 };
 
 // ==========================================
-// 2. Interactive CLI Terminal Console
+// 2. Interactive Terminal Console Shell
 // ==========================================
 const initTerminal = () => {
-    const terminalInput = document.getElementById('terminal-input');
     const terminalOutput = document.getElementById('terminal-output');
-    const terminalBody = document.getElementById('terminal-body');
+    const terminalInput = document.getElementById('terminal-input');
+    
+    if (!terminalOutput || !terminalInput) return;
 
-    if (!terminalInput || !terminalOutput) return;
-
-    // Focus input on terminal clicking
-    terminalBody.addEventListener('click', () => {
-        terminalInput.focus();
-    });
-
-    const outputLine = (text, className = '') => {
+    const outputLine = (text, type = 'normal') => {
         const line = document.createElement('div');
-        line.className = className;
+        line.className = `terminal-line ${type}`;
         line.innerHTML = text;
         terminalOutput.appendChild(line);
-        terminalBody.scrollTop = terminalBody.scrollHeight;
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
     };
 
     terminalInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
-            const rawCommand = terminalInput.value.trim();
-            const cmd = rawCommand.toLowerCase();
+            const rawCommand = terminalInput.value;
+            const command = rawCommand.trim().toLowerCase();
             terminalInput.value = '';
 
-            // Print the prompt and command entered
-            outputLine(`<span style="color: var(--accent-purple);">guest@sys_core:~$</span> <span style="color: var(--text-primary);">${rawCommand}</span>`);
+            outputLine(`<span class="prompt-arrow">></span> ${rawCommand}`);
 
-            if (cmd === '') return;
-
-            switch(cmd) {
+            switch(command) {
                 case 'help':
-                    outputLine(`Available Console Commands:
-  <span style="color: var(--accent-cyan);">help</span>      - Display this command vectors index.
-  <span style="color: var(--accent-cyan);">sysinfo</span>   - Fetch core dashboard parameters.
-  <span style="color: var(--accent-cyan);">about</span>     - Print profile specs for Astha Chandel.
-  <span style="color: var(--accent-cyan);">skills</span>    - List core cyber security & AI competencies.
-  <span style="color: var(--accent-cyan);">projects</span>  - Index all 15 active repository frameworks.
-  <span style="color: var(--accent-cyan);">decrypt</span>   - Simulate declassification protocol.
-  <span style="color: var(--accent-cyan);">resume</span>    - Output link to digital resume matrix.
-  <span style="color: var(--accent-cyan);">linkedin</span>  - Load external LinkedIn vector link.
-  <span style="color: var(--accent-cyan);">clear</span>     - Purge console memory log.`, 'terminal-welcome');
-                    break;
-                
-                case 'sysinfo':
-                    outputLine(`
- <span style="color: var(--accent-cyan);">       __      </span>  <span style="color: var(--accent-purple); font-weight: bold;">ASTHA-CHANDEL-SHIELD v3.1</span>
- <span style="color: var(--accent-cyan);">      /^(o.o)^\\ </span>  ---------------------------
- <span style="color: var(--accent-cyan);">      \\  =X=  / </span>  OS: Cybernetic Core CLI
- <span style="color: var(--accent-cyan);">      /       \\ </span>  ROLE: Cybersecurity Specialist & AI Engineer
- <span style="color: var(--accent-cyan);">     |__/\\_/\\__| </span>  LOC: Himachal Pradesh, India
-                    DEFENSE CODES: ACTIVE
-                    INTEGRITY STATUS: 100% ONLINE (SECURED)
-                    UPLINK PORT: localhost:8080
-                    `);
-                    break;
-                
-                case 'about':
-                    outputLine(`SYSTEM RECORD: ASTHA CHANDEL
-=============================================
-CLASS         : B.Tech CSE (Cyber Security Spec)
-ROLE          : Aspiring Full Stack Web Developer & Security Analyst
-LOCATION      : Bilaspur, Himachal Pradesh, India
-EMAIL         : asthachandel707@gmail.com
-SUMMARY       : Computer Science Engineering graduate with a specialization in Cyber Security.
-                Passionate about building secure, scalable, and user-friendly web applications
-                through clean code and effective problem-solving.
-=============================================`);
+                    outputLine(`VECTORS IN CORE REGISTRY:
+---------------------------------------------
+- <span style="color: var(--accent-cyan);">help</span>      : Displays active system vectors
+- <span style="color: var(--accent-cyan);">projects</span>  : Indexes secure network repositories
+- <span style="color: var(--accent-cyan);">skills</span>    : Lists structural cybersecurity skills
+- <span style="color: var(--accent-cyan);">decrypt</span>   : Decrypts secure thesis credentials
+- <span style="color: var(--accent-cyan);">resume</span>    : Accesses core resume assets
+- <span style="color: var(--accent-cyan);">linkedin</span>  : Accesses secure LinkedIn channel
+- <span style="color: var(--accent-cyan);">clear</span>     : Clears local system console buffer`);
                     break;
 
                 case 'skills':
@@ -394,6 +359,8 @@ const initProjects = () => {
     const modal = document.getElementById('details-modal');
     const modalClose = document.getElementById('modal-close');
     const modalBackdrop = document.getElementById('modal-backdrop');
+    
+    let currentProjName = '';
 
     if (!grid) return;
 
@@ -408,40 +375,34 @@ const initProjects = () => {
             const card = document.createElement('div');
             card.className = 'project-card glass-panel glow-border-cyan cyber-corners';
             
-            // Map tags to markup
-            const tagsMarkup = p.tags.slice(0, 3).map(tag => `<span class="modal-tag">${tag}</span>`).join(' ');
-
             card.innerHTML = `
                 <div class="project-card-header">
                     <span class="project-type-tag">${p.category === 'security' ? 'Security & System' : p.category === 'ai' ? 'AI & Remote Sensing' : 'Fullstack & Web'}</span>
                     <div class="project-links">
-                        <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="GitHub Source">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="GitHub Source" onclick="event.stopPropagation();">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37(3.37 a 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                         </a>
                     </div>
                 </div>
                 <h3 class="project-title">${p.title}</h3>
                 <p class="project-desc">${p.desc}</p>
-                <div class="project-footer">
+                <div class="project-footer" style="flex-wrap: wrap; gap: 8px;">
                     <div class="project-lang">
                         <span class="lang-color" style="background-color: ${p.langColor}"></span>
                         <span>${p.lang}</span>
                     </div>
-                    <button class="project-details-btn" data-project="${p.name}">
-                        Analyze Specs
+                    <button class="project-details-btn" style="background: var(--accent-cyan-glow); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--accent-cyan); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                        View Details
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </button>
                 </div>
             `;
-            grid.appendChild(card);
-        });
-
-        // Re-attach details events
-        document.querySelectorAll('.project-details-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const projName = btn.getAttribute('data-project');
-                openProjectModal(projName);
+            
+            card.addEventListener('click', () => {
+                openProjectModal(p.name);
             });
+
+            grid.appendChild(card);
         });
     };
 
@@ -458,11 +419,23 @@ const initProjects = () => {
 
     // Modal Control Logic
     const openProjectModal = (projName) => {
+        currentProjName = projName;
         const proj = projectsData.find(p => p.name === projName);
         if (!proj || !modal) return;
 
+        // Populate specs details
         document.getElementById('modal-title').textContent = proj.title;
-        document.getElementById('modal-desc').textContent = proj.desc;
+        
+        let descHTML = proj.desc;
+        if (proj.homepage) {
+            descHTML += `<br><br><strong style="color: var(--accent-cyan); display: block; margin-top: 10px;">
+                👉 <a href="${proj.homepage}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">
+                    GitHub Live Demo: ${proj.homepage}
+                </a>
+            </strong>`;
+        }
+        document.getElementById('modal-desc').innerHTML = descHTML;
+
         document.getElementById('modal-github-link').setAttribute('href', proj.githubUrl);
 
         // Populate tags
@@ -488,7 +461,6 @@ const initProjects = () => {
     if (modalClose) modalClose.addEventListener('click', closeModal);
     if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
 
-    // Escape closes modal
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeModal();
     });
@@ -513,7 +485,6 @@ const initContactForm = () => {
         const email = document.getElementById('form-email').value;
         const message = document.getElementById('form-message').value;
 
-        // Perform animated validation checks
         status.style.display = 'block';
         status.style.color = 'var(--accent-cyan)';
         status.innerHTML = '[SECURE_LINK] Generating session keys...';
@@ -539,7 +510,6 @@ const initNavMenu = () => {
 
     if (mobileBtn && navLinks) {
         mobileBtn.addEventListener('click', () => {
-            // Toggle visibility classes in mobile views
             const isVisible = navLinks.style.display === 'flex';
             if (isVisible) {
                 navLinks.style.display = '';
@@ -585,11 +555,9 @@ const initAboutTabs = () => {
         btn.addEventListener('click', () => {
             const targetTab = btn.getAttribute('data-tab');
 
-            // Deactivate all buttons & panes
             tabButtons.forEach(b => b.classList.remove('active'));
             tabPanes.forEach(p => p.classList.remove('active'));
 
-            // Activate current
             btn.classList.add('active');
             const activePane = document.getElementById(`tab-${targetTab}`);
             if (activePane) {
