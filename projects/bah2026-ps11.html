@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Modal Satellite Retriever Showcase | Astha Chandel</title>
+    <meta name="description" content="Designed for ISRO BAH 2026 PS-11, this system provides cross-modal satellite image retrieval (optical, multispectral, SAR) in a shared embedding space...">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="project-style.css">
+</head>
+<body>
+    <!-- Background Canvas & Grid lines -->
+    <canvas id="matrix-canvas"></canvas>
+    <div class="grid-background"></div>
+
+    <!-- Sticky Navbar -->
+    <header class="project-page-header glass-panel">
+        <div class="container nav-container">
+            <a href="../index.html#projects" class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Registry
+            </a>
+            
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="showcase-hero">
+            <span class="showcase-tag">shared embedding retriever</span>
+            <h1 class="showcase-title">Cross-Modal Satellite Retriever</h1>
+            <p class="showcase-desc" style="max-width: 800px; margin: 0 auto 30px auto;">Designed for ISRO BAH 2026 PS-11, this system provides cross-modal satellite image retrieval (optical, multispectral, SAR) in a shared embedding space. It integrates custom vision transformer backbones, per-modality covariance whitening, FAISS index structures for O(1) searches, and k-reciprocal re-ranking to deliver highly accurate remote sensing retrieval.</p>
+            
+            <div class="hero-actions">
+                <a href="https://github.com/AsthaChandel123/bah2026-ps11" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    Source Code
+                </a>
+                
+            </div>
+        </section>
+
+        <!-- Main Content Showcase Grid -->
+        <section class="showcase-grid">
+            <!-- Left Side: Features, Architecture, Installation -->
+            <div>
+                <div class="showcase-section">
+                    <h2 class="section-title">Core Features & Architecture</h2>
+                    <div class="feature-list">
+                        
+        <div class="feature-item">
+            <h4 class="feature-name">Cross-Modal Shared Embeddings</h4>
+            <p class="feature-desc">Projects radar SAR and optical images into a single vector space, enabling text-to-SAR queries.</p>
+        </div>
+    
+
+        <div class="feature-item">
+            <h4 class="feature-name">FAISS O(1) Search Index</h4>
+            <p class="feature-desc">Indexes millions of satellite patches and retrieves closest coordinates in microseconds.</p>
+        </div>
+    
+
+        <div class="feature-item">
+            <h4 class="feature-name">K-Reciprocal Re-ranking</h4>
+            <p class="feature-desc">Refines initial retrieval lists by evaluating reciprocal neighbor relationships for higher precision.</p>
+        </div>
+    
+                    </div>
+                </div>
+
+                <div class="showcase-section">
+                    <h2 class="section-title">System Architecture</h2>
+                    <div class="setup-box" style="line-height: 1.25; font-family: var(--font-mono); font-size: 0.75rem;">
+                        <pre style="margin: 0; white-space: pre-wrap; word-break: break-all;">┌────────────────────────┐      ┌─────────────────────────┐
+│ Input SAR/Optical/Text │ ---> │ Vision Transformer      │
+│ (Remote Sensing Image) │      │ Modality Whitened Embed │
+└────────────────────────┘      └────────────┬────────────┘
+                                             │
+                                             v
+┌────────────────────────┐      ┌─────────────────────────┐
+│ FAISS Similarity Index │ <--- │ k-Reciprocal Re-ranking │
+│ (Retrieve Matches O(1))│      │ (Neighbor Verification) │
+└───────────┬────────────┘      └─────────────────────────┘
+            │
+            v
+┌────────────────────────┐
+│ Ranked List of Similar │
+│ Satellite Image Frames │
+└────────────────────────┘</pre>
+                    </div>
+                </div>
+
+                <div class="showcase-section">
+                    <h2 class="section-title">Local Setup & Execution</h2>
+                    <div class="setup-box">
+                        
+        <div class="setup-step">
+            <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Step 1: Install PyTorch, faiss-cpu, and torchvision.</div>
+            <div class="cmd-line">pip install -r requirements.txt</div>
+        </div>
+    
+
+        <div class="setup-step">
+            <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Step 2: Perform FAISS search and return top 5 frames.</div>
+            <div class="cmd-line">python retrieve.py --query "SAR flooding" --modality cross</div>
+        </div>
+    
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Metrics, Tech badges, Hurdles -->
+            <div>
+                <div class="showcase-section">
+                    <h2 class="section-title">Recruiter Highlights</h2>
+                    <div class="recruiter-card glass-panel">
+                        <div class="recruiter-metric">
+                            <span class="metric-label">Project Difficulty</span>
+                            <span class="metric-value" style="color: var(--accent-cyan); font-weight: bold;">Advanced (Information Retrieval)</span>
+                        </div>
+                        <div class="recruiter-metric">
+                            <span class="metric-label">Key Achievement</span>
+                            <span class="metric-value" style="color: var(--accent-purple);">FAISS O(1) Vector Search Index</span>
+                        </div>
+                        <div class="recruiter-metric">
+                            <span class="metric-label">Target Industry Sector</span>
+                            <span class="metric-value">Geointelligence & Defense</span>
+                        </div>
+                        <div class="recruiter-metric">
+                            <span class="metric-label">Audit Trail Security</span>
+                            <span class="metric-value" style="color: var(--accent-green);">F1@5 / F1@10 Recall Metrics Evaluation</span>
+                        </div>
+                        <div class="recruiter-metric">
+                            <span class="metric-label">Accessibility Compliance</span>
+                            <span class="metric-value">N/A (Core Search Index)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-section">
+                    <h2 class="section-title">Technology Spectrum</h2>
+                    <div class="tech-grid">
+                        <span class="tech-badge">Python</span>
+<span class="tech-badge">PyTorch</span>
+<span class="tech-badge">FAISS</span>
+<span class="tech-badge">Vision Transformers (ViT)</span>
+<span class="tech-badge">Modality Whitening</span>
+<span class="tech-badge">CLIP</span>
+                    </div>
+                </div>
+
+                <div class="showcase-section">
+                    <h2 class="section-title">Development Journey</h2>
+                    <div class="challenge-card glass-panel">
+                        <div class="challenge-title">⚠️ Core Engineering Challenge</div>
+                        <p class="feature-desc">Bridging the semantic gap between Radar SAR signatures and optical satellite colors.</p>
+                        <div class="solution-title">✓ Resolved Solution</div>
+                        <p class="feature-desc">Applied modality-specific covariance whitening transforms on the embeddings before indexing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel" style="margin-top: 80px; padding: 30px 0; border-top: 1px solid var(--border-glass);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <p style="font-size: 0.9rem; color: var(--text-muted);">© 2026 Astha Chandel. All Rights Reserved.</p>
+            <div style="display: flex; gap: 16px;">
+                <a href="https://github.com/AsthaChandel123/bah2026-ps11" target="_blank" style="color: var(--text-muted); font-size: 0.9rem;">GitHub Source</a>
+                <a href="../index.html#contact" style="color: var(--text-muted); font-size: 0.9rem;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme & Matrix Rain Scripts -->
+    <script>
+        // Matrix Rain Canvas
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const characters = '0101010101ABCDEFUX%@$#&+*'.split('');
+        const fontSize = 16;
+        let columns = Math.floor(width / fontSize);
+        const drops = Array.from({length: columns}, () => Math.random() * -100);
+
+        const draw = () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            ctx.fillStyle = isDark ? 'rgba(6, 9, 19, 0.08)' : 'rgba(248, 250, 252, 0.08)';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters[Math.floor(Math.random() * characters.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+
+                if (isDark) {
+                    ctx.fillStyle = Math.random() > 0.98 ? '#bd00ff' : 'rgba(0, 240, 255, 0.4)';
+                } else {
+                    ctx.fillStyle = Math.random() > 0.98 ? 'rgba(124, 58, 237, 0.2)' : 'rgba(15, 23, 42, 0.07)';
+                }
+
+                ctx.fillText(text, x, y);
+                if (y > height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        };
+        setInterval(draw, 33);
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            columns = Math.floor(width / fontSize);
+        });
+
+        // Theme Toggle Controller
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const getPreferredTheme = () => {
+            const saved = localStorage.getItem('theme');
+            if (saved) return saved;
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+
+        const setTheme = (theme) => {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        };
+
+        setTheme(getPreferredTheme());
+
+        themeToggleBtn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+    </script>
+</body>
+</html>

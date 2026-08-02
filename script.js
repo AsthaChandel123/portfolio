@@ -417,53 +417,10 @@ const initProjects = () => {
         });
     });
 
-    // Modal Control Logic
+    // Redirect to Showcase Sub-Page
     const openProjectModal = (projName) => {
-        currentProjName = projName;
-        const proj = projectsData.find(p => p.name === projName);
-        if (!proj || !modal) return;
-
-        // Populate specs details
-        document.getElementById('modal-title').textContent = proj.title;
-        
-        let descHTML = proj.desc;
-        if (proj.homepage) {
-            descHTML += `<br><br><strong style="color: var(--accent-cyan); display: block; margin-top: 10px;">
-                👉 <a href="${proj.homepage}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">
-                    GitHub Live Demo: ${proj.homepage}
-                </a>
-            </strong>`;
-        }
-        document.getElementById('modal-desc').innerHTML = descHTML;
-
-        document.getElementById('modal-github-link').setAttribute('href', proj.githubUrl);
-
-        // Populate tags
-        const tagsContainer = document.getElementById('modal-tags');
-        tagsContainer.innerHTML = '';
-        proj.tags.forEach(tag => {
-            const span = document.createElement('span');
-            span.className = 'modal-tag';
-            span.textContent = tag;
-            tagsContainer.appendChild(span);
-        });
-
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Lock scrolling
+        window.location.href = `projects/${projName}.html`;
     };
-
-    const closeModal = () => {
-        if (!modal) return;
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-    };
-
-    if (modalClose) modalClose.addEventListener('click', closeModal);
-    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-
-    window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
-    });
 
     // Initial render
     renderProjects();
