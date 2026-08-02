@@ -9,18 +9,19 @@ body {
 
 .project-page-header {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 32px);
+    max-width: 1200px;
     z-index: 100;
-    background: rgba(248, 250, 252, 0.7);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-glass);
+    background: var(--bg-surface);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--border-glass);
+    border-radius: 50px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
     transition: var(--theme-transition);
-}
-
-[data-theme="dark"] .project-page-header {
-    background: rgba(6, 9, 19, 0.7);
 }
 
 .nav-container {
@@ -28,20 +29,36 @@ body {
     justify-content: space-between;
     align-items: center;
     height: 70px;
+    position: relative;
+    padding: 0 24px;
 }
 
-.back-btn {
+.back-btn-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) !important;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-weight: 600;
+    padding: 8px 20px;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid var(--border-cyan);
+    border-radius: 50px;
     color: var(--text-primary);
-    transition: var(--transition-smooth);
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: none !important;
+    z-index: 105;
 }
 
-.back-btn:hover {
-    color: var(--accent-cyan);
-    transform: translateX(-3px);
+.back-btn-center:hover {
+    color: var(--text-primary) !important;
+    background: rgba(0, 240, 255, 0.08) !important;
+    border-color: var(--border-cyan) !important;
+    transform: translateX(-50%) !important;
 }
 
 .showcase-hero {
@@ -269,3 +286,132 @@ body {
     margin-bottom: 6px;
     font-size: 0.95rem;
 }
+
+/* ==========================================
+ * Mermaid Diagram Theme Overrides
+ * ========================================== */
+.mermaid {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--border-radius-md);
+    padding: 24px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    transition: var(--theme-transition);
+}
+
+.mermaid:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 8px 32px 0 var(--accent-cyan-glow);
+}
+
+.mermaid svg {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Base Node Styling */
+.mermaid svg .node rect, 
+.mermaid svg .node circle, 
+.mermaid svg .node polygon, 
+.mermaid svg .node path {
+    fill: var(--bg-surface) !important;
+    stroke: var(--accent-cyan) !important;
+    stroke-width: 1.5px !important;
+    transition: var(--theme-transition);
+}
+
+/* Node Hover Styling */
+.mermaid svg .node:hover rect, 
+.mermaid svg .node:hover circle, 
+.mermaid svg .node:hover polygon, 
+.mermaid svg .node:hover path {
+    stroke: var(--accent-purple) !important;
+    filter: drop-shadow(0 0 4px var(--accent-purple-glow));
+}
+
+/* Connecting Paths/Lines */
+.mermaid svg .edgePath .path {
+    stroke: var(--text-muted) !important;
+    stroke-width: 1.5px !important;
+    transition: var(--theme-transition);
+}
+
+.mermaid svg .edgePath .path:hover {
+    stroke: var(--accent-cyan) !important;
+}
+
+/* Arrowheads */
+.mermaid svg .edgePath .arrowheadPath {
+    fill: var(--text-muted) !important;
+    stroke: var(--text-muted) !important;
+}
+
+/* Labels on Nodes */
+.mermaid svg .labelText, 
+.mermaid svg .node .label {
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem !important;
+    fill: var(--text-primary) !important;
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+}
+
+/* Labels on Edges/Paths */
+.mermaid svg .edgeLabel rect {
+    fill: var(--bg-base) !important;
+}
+
+.mermaid svg .edgeLabel span {
+    font-family: var(--font-mono) !important;
+    font-size: 0.75rem !important;
+    color: var(--text-muted) !important;
+}
+
+/* ==========================================
+ * Floating Home Button (Bottom Right)
+ * ========================================== */
+.home-btn-bottom-right {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--bg-surface);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--accent-cyan);
+    border-radius: 50px;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 20px var(--accent-cyan-glow);
+    transition: var(--transition-smooth);
+    z-index: 1000;
+}
+
+.home-btn-bottom-right:hover {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    color: #000;
+    border-color: transparent;
+    box-shadow: 0 6px 24px rgba(0, 240, 255, 0.4);
+    transform: translateY(-4px) scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .home-btn-bottom-right {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+}
+
+

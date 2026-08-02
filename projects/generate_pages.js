@@ -26,24 +26,11 @@ const projects = [
             { name: "CycloneDX CBOM Ingestion", desc: "Ingests CycloneDX Cryptographic Bill of Materials (CBOM) to automatically resolve asset dependencies and migration priority." },
             { name: "Reproducible Matheuristic Solver", desc: "Beats greedy heuristics by mathematically proving optimal milestones under tight developer bandwidth limits." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│  CycloneDX CBOM File   │ ---> │  NetworkX Dependency    │
-│  (JSON Crypto Assets)  │      │  Graph Resolution Node  │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│  MILP / CP-SAT Solver  │ <--- │  Developer Bandwidth    │
-│  (Google OR-Tools)     │      │  Constraints Mapping    │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│  Optimal Phase-based   │
-│  Migration Timeline   │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["CycloneDX CBOM File<br>(JSON Crypto Assets)"] --> B["NetworkX Dependency<br>Graph Resolution Node"]
+    B --> C["Developer Bandwidth<br>Constraints Mapping"]
+    C --> D["MILP / CP-SAT Solver<br>(Google OR-Tools)"]
+    D --> E["Optimal Phase-based<br>Migration Timeline"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install dependencies (Google OR-Tools, NetworkX)." },
             { cmd: "python solve.py --cbom tests/pqc-tls.json --developers 3", desc: "Run solver on standard test suite with resource bounds." },
@@ -71,24 +58,11 @@ const projects = [
             { name: "SHAP Explainability Vector", desc: "Deconstructs network metric features (jitter, RTT, packet loss) to indicate what specifically caused an anomaly." },
             { name: "Auto-failover Recommendations", desc: "Predicts link drops and automatically suggests or executes traffic routing from MPLS to IPSec channels." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ SD-WAN Telemetry Stream│ ---> │ Anomaly Detector Loop   │
-│ (RTT, Jitter, Loss)    │      │ (43-Method ML Ensemble) │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │ (If Anomaly)
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Local Quantized LLM    │ <--- │ SHAP Feature Weighting  │
-│ (Qwen-7B / llama.cpp)  │      │ (Explains Root Cause)   │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Decrypted Remediation  │
-│ Command for Operator   │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["SD-WAN Telemetry Stream<br>(RTT, Jitter, Loss)"] --> B["Anomaly Detector Loop<br>(43-Method ML Ensemble)"]
+    B -- "If Anomaly" --> C["SHAP Feature Weighting<br>(Explains Root Cause)"]
+    C --> D["Local Quantized LLM<br>(Qwen-7B / llama.cpp)"]
+    D --> E["Decrypted Remediation<br>Command for Operator"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install PyTorch, SHAP, and llama-cpp-python." },
             { cmd: "python -m netra.download_models", desc: "Download quantized Qwen-7B models to local model folder." },
@@ -116,24 +90,11 @@ const projects = [
             { name: "Indic-First Translation", desc: "Integrates IndicTrans2 to support claim verification across multiple regional Indian languages." },
             { name: "Regulator-Ready Ledger", desc: "Cryptographically logs every verified claim, source reference, and conformal P-value into a tamper-proof audit DB." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Input Claim Statement  │ ---> │ Translation (IndicTrans)│
-│ (English / Indic Lang) │      │ Sentence Embeddings     │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Conformal Prediction   │ <--- │ Calibration Dataset     │
-│ (Statistical P-values) │      │ Reference Verification  │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Conformal Bound Output │
-│ & SHA-256 Audit Trail  │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Input Claim Statement<br>(English / Indic Lang)"] --> B["Translation (IndicTrans)<br>Sentence Embeddings"]
+    B --> C["Calibration Dataset<br>Reference Verification"]
+    C --> D["Conformal Prediction<br>(Statistical P-values)"]
+    D --> E["Conformal Bound Output<br>& SHA-256 Audit Trail"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install SentenceTransformers, numpy, and translation packages." },
             { cmd: "python -m praman.verify --claim \"FY26 inflation is under 4.5%\" --alpha 0.05", desc: "Evaluate claim with 95% conformal confidence." }
@@ -160,24 +121,11 @@ const projects = [
             { name: "9-Agent Screening Pipeline", desc: "Simulates ATS parses, security clearance checks, and formatting rules to score resumes before download." },
             { name: "Premium Tailwind 4 Layout", desc: "Leverages React 19 and Tailwind 4 for instant render speeds and beautiful glassmorphic elements." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Conversational UI      │ ---> │ Gemma 3 / Gemini 2.5    │
-│ (React 19 Frontend)    │      │ Agent Orchestrator      │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ ATS & Security Checks  │ <--- │ 9-Agent Screening      │
-│ (Firestore DB State)   │      │ Pipeline Validation     │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ PDF/DOCX Resume Egress │
-│ (Perfect ATS Format)   │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Conversational UI<br>(React 19 Frontend)"] --> B["Gemma 3 / Gemini 2.5<br>Agent Orchestrator"]
+    B --> C["9-Agent Screening<br>Pipeline Validation"]
+    C --> D["ATS & Security Checks<br>(Firestore DB State)"]
+    D --> E["PDF/DOCX Resume Egress<br>(Perfect ATS Format)"]`,
         setup: [
             { cmd: "npm install", desc: "Install frontend dependencies (React 19, Tailwind 4)." },
             { cmd: "npm run dev", desc: "Start Vite development server." },
@@ -205,24 +153,11 @@ const projects = [
             { name: "Secure Notes Repository", desc: "Allows teachers to publish study materials with cryptographically restricted access tiers." },
             { name: "Role-Based Access (RBAC)", desc: "Differentiates students, teachers, and admins with token-based session checks." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Student/Teacher Portal │ ---> │ Node.js Express Server  │
-│ (React Frontend client)│      │ (JWT Auth / RBAC check) │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Gemini 3.1 AI Agent    │ <--- │ MongoDB Database        │
-│ (Notes QA Solver)      │      │ (Profiles & Notes)      │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Secure Dashboard       │
-│ Render (Tutor Output)  │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Student/Teacher Portal<br>(React Frontend client)"] --> B["Node.js Express Server<br>(JWT Auth / RBAC check)"]
+    B --> C["MongoDB Database<br>(Profiles & Notes)"]
+    C --> D["Gemini 3.1 AI Agent<br>(Notes QA Solver)"]
+    D --> E["Secure Dashboard<br>Render (Tutor Output)"]`,
         setup: [
             { cmd: "npm install", desc: "Install frontend and backend dependencies." },
             { cmd: "node server.js", desc: "Start Express server and connect to MongoDB." }
@@ -249,24 +184,11 @@ const projects = [
             { name: "Urban Heat Driver Attribution", desc: "Applies SHAP values to reveal how much concrete density vs. lack of canopy contributes to local temperatures." },
             { name: "Cooling Intervention Heuristics", desc: "Simulates cool roof painting and canopy planting to compute expected temperature drops per pixel." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Satellite Images       │ ---> │ Google Earth Engine     │
-│ (Landsat-8 & Sentinel) │      │ Cloud Compute Server    │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Physics-Informed ML    │ <--- │ LST Estimation Pipeline │
-│ (Surface Temp Formulas) │      │ (SHAP Anomaly Drivers)  │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Cooling Optimization   │
-│ Heuristic Suggestions  │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Satellite Images<br>(Landsat-8 & Sentinel)"] --> B["Google Earth Engine<br>Cloud Compute Server"]
+    B --> C["LST Estimation Pipeline<br>(SHAP Anomaly Drivers)"]
+    C --> D["Physics-Informed ML<br>(Surface Temp Formulas)"]
+    D --> E["Cooling Optimization<br>Heuristic Suggestions"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install rasterio, earthengine-api, and torch." },
             { cmd: "python mitigate.py --region delhi --canopy 0.2", desc: "Run temperature forecasting model." }
@@ -293,24 +215,11 @@ const projects = [
             { name: "Interactive What-If Engine", desc: "Simulates localized temperature fluctuations if regional concrete cover or carbon emission indices are altered." },
             { name: "O(1) Edge Serving", desc: "Packages climate forecast weights into lightweight layers ready to render on map widgets instantly." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ 40+ Climate Datasets   │ ---> │ ConvLSTM Neural Net     │
-│ (Satellite / Ground)   │      │ (Spatial-Temporal)      │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Scenario Simulator     │ <--- │ MapLibre + deck.gl      │
-│ (What-if Adjustments)  │      │ Map Visualizations      │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Edge Rainfall & Temp   │
-│ Projections Dashboard  │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["40+ Climate Datasets<br>(Satellite / Ground)"] --> B["ConvLSTM Neural Net<br>(Spatial-Temporal)"]
+    B --> C["MapLibre + deck.gl<br>Map Visualizations"]
+    C --> D["Scenario Simulator<br>(What-if Adjustments)"]
+    D --> E["Edge Rainfall & Temp<br>Projections Dashboard"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install PyTorch, rasterio, and map rendering packages." },
             { cmd: "python forecast.py --region marathwada --year 2035", desc: "Run ConvLSTM forecast simulation." }
@@ -337,24 +246,11 @@ const projects = [
             { name: "15 Astrophysical Vetting Tests", desc: "Filters out false-positives by checking for eclipsing binaries and background star blends." },
             { name: "Bayesian Parameter MCMC Fit", desc: "Performs Markov Chain Monte Carlo fits to derive transit period, radius, and duration with uncertainty bounds." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ TESS Light Curve Data  │ ---> │ BLS / TLS Period Finder │
-│ (NASA Star Database)  │      │ (Transit Signal Peak)   │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ XGBoost ML Ensemble    │ <--- │ 15 Astrophysical Tests  │
-│ (Classifies Planet/EB) │      │ (Odd-Even, Secondary)   │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Bayesian MCMC Fit      │
-│ & 3-Page Vetting Sheet │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["TESS Light Curve Data<br>(NASA Star Database)"] --> B["BLS / TLS Period Finder<br>(Transit Signal Peak)"]
+    B --> C["15 Astrophysical Tests<br>(Odd-Even, Secondary)"]
+    C --> D["XGBoost ML Ensemble<br>(Classifies Planet/EB)"]
+    D --> E["Bayesian MCMC Fit<br>& 3-Page Vetting Sheet"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install lightkurve, astropy, and xgboost." },
             { cmd: "python vet_transit.py --tic 4209581", desc: "Run pipeline and generate Kepler-analog vetting report." }
@@ -381,24 +277,11 @@ const projects = [
             { name: "Zernike Wavefront Reconstructor", desc: "Deconstructs phase distortion into orthogonal Zernike polynomials to guide deformable mirrors." },
             { name: "Turbulence Characterizer", desc: "Computes atmospheric Fried parameters (r0) to adapt to changing cloud/wind states." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ CCD Camera Spot Image  │ ---> │ AVX2 SIMD Centroiding   │
-│ (Laser Beam Distortion)│      │ (C-Core Sub-pixel Spot) │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Zernike Polynomial Fit │ <--- │ Fried Parameter r0      │
-│ (Phase Matrix Reconstruction)││ (Turbulence Index Check)│
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Deformable Mirror      │
-│ Actuator Volts Mapping │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["CCD Camera Spot Image<br>(Laser Beam Distortion)"] --> B["AVX2 SIMD Centroiding<br>(C-Core Sub-pixel Spot)"]
+    B --> C["Fried Parameter r0<br>(Turbulence Index Check)"]
+    C --> D["Zernike Polynomial Fit<br>(Phase Matrix Reconstruction)"]
+    D --> E["Deformable Mirror<br>Actuator Volts Mapping"]`,
         setup: [
             { cmd: "make compile", desc: "Compile C centroiding core with AVX2/OpenMP flags." },
             { cmd: "python wavefront_recon.py --r0 15 --volts 5", desc: "Generate phase reconstruction maps." }
@@ -425,24 +308,11 @@ const projects = [
             { name: "FAISS O(1) Search Index", desc: "Indexes millions of satellite patches and retrieves closest coordinates in microseconds." },
             { name: "K-Reciprocal Re-ranking", desc: "Refines initial retrieval lists by evaluating reciprocal neighbor relationships for higher precision." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Input SAR/Optical/Text │ ---> │ Vision Transformer      │
-│ (Remote Sensing Image) │      │ Modality Whitened Embed │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ FAISS Similarity Index │ <--- │ k-Reciprocal Re-ranking │
-│ (Retrieve Matches O(1))│      │ (Neighbor Verification) │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Ranked List of Similar │
-│ Satellite Image Frames │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Input SAR/Optical/Text<br>(Remote Sensing Image)"] --> B["Vision Transformer<br>Modality Whitened Embed"]
+    B --> C["k-Reciprocal Re-ranking<br>(Neighbor Verification)"]
+    C --> D["FAISS Similarity Index<br>(Retrieve Matches O(1))"]
+    D --> E["Ranked List of Similar<br>Satellite Image Frames"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install PyTorch, faiss-cpu, and torchvision." },
             { cmd: "python retrieve.py --query \"SAR flooding\" --modality cross", desc: "Perform FAISS search and return top 5 frames." }
@@ -469,24 +339,11 @@ const projects = [
             { name: "CUSUM Streaming Anomaly", desc: "Enables zero-latency detection of flare spikes using cumulative sum statistical tests." },
             { name: "Cloudflare Edge Pipeline", desc: "Hosts forecasting models on distributed edge workers to dispatch space alerts instantly." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ HEL1OS/SoLEXS Telemetry│ ---> │ Streaming Anomaly       │
-│ (Aditya-L1 X-ray stream)│      │ (CUSUM / Poisson-FOCuS) │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Cloudflare Edge Worker │ <--- │ Neupert Flare Forecast  │
-│ (Global Alert Gateway) │      │ (Flux Probability Check)│
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Real-Time Solar Flare  │
-│ Mitigation Alert SMS   │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["HEL1OS/SoLEXS Telemetry<br>(Aditya-L1 X-ray stream)"] --> B["Streaming Anomaly<br>(CUSUM / Poisson-FOCuS)"]
+    B --> C["Neupert Flare Forecast<br>(Flux Probability Check)"]
+    C --> D["Cloudflare Edge Worker<br>(Global Alert Gateway)"]
+    D --> E["Real-Time Solar Flare<br>Mitigation Alert SMS"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install numpy, pandas, and alert client APIs." },
             { cmd: "python flare_forecast.py --stream", desc: "Start Aditya-L1 mock telemetry forecast stream." }
@@ -513,24 +370,11 @@ const projects = [
             { name: "Chemical Hotspot Tracking", desc: "Maps Formaldehyde (HCHO) and Nitrogen Dioxide anomalies in urban clusters." },
             { name: "Forest Fire Source Attribution", desc: "Traces industrial smoke drift directions to attribute chemical spikes to rural fire sources." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Sentinel-5P / MAIAC    │ ---> │ Spatial Coordinate      │
-│ (Satellite HCHO Gas)   │      │ Interpolation / GeoPandas│
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ CPCB Ground Stations   │ <--- │ Air Quality Fusion ML   │
-│ (XGBoost Estimator)    │      │ (NAQI Estimation)       │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Urban Gas Source       │
-│ Attribution Dashboard  │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Sentinel-5P / MAIAC<br>(Satellite HCHO Gas)"] --> B["Spatial Coordinate<br>Interpolation / GeoPandas"]
+    B --> C["Air Quality Fusion ML<br>(NAQI Estimation)"]
+    C --> D["CPCB Ground Stations<br>(XGBoost Estimator)"]
+    D --> E["Urban Gas Source<br>Attribution Dashboard"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install geopandas, scikit-learn, and cartopy." },
             { cmd: "python analyze_aqi.py --region delhi", desc: "Calculate localized NAQI and print attribution factors." }
@@ -557,24 +401,11 @@ const projects = [
             { name: "Accessible Navigation", desc: "Fully keyboard-navigable headers, dropdowns, and buttons for students with motor impairments." },
             { name: "Subtle Micro-Animations", desc: "Implements CSS transitions on course cards to improve classroom engagement." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ User Browser Client    │ ---> │ Semantic HTML Structure │
-│ (Responsive UI View)   │      │ (Keyboard Nav & ARIA)   │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Interactive JS Handlers│ <--- │ Responsive CSS Rules    │
-│ (Student Navigation)   │      │ (Flexbox / Grid Layouts)│
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Premium Classroom UI   │
-│ (Grounded EdTech)      │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["User Browser Client<br>(Responsive UI View)"] --> B["Semantic HTML Structure<br>(Keyboard Nav & ARIA)"]
+    B --> C["Responsive CSS Rules<br>(Flexbox / Grid Layouts)"]
+    C --> D["Interactive JS Handlers<br>(Student Navigation)"]
+    D --> E["Premium Classroom UI<br>(Grounded EdTech)"]`,
         setup: [
             { cmd: "git clone https://github.com/AsthaChandel123/dmjone", desc: "Clone frontend assets." },
             { cmd: "python -m http.server 8000", desc: "Serve folder locally to review layout." }
@@ -601,24 +432,11 @@ const projects = [
             { name: "Appointment Booking Grid", desc: "Checks doctor availability calendars to prevent double-booking conflicts." },
             { name: "SQL Injection Shields", desc: "Uses parameterized queries to secure patient diagnostics against database injections." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Clinic Staff Browser   │ ---> │ PHP Apache Server       │
-│ (Bootstrap Frontend)   │      │ (Access Checks & CRUD)  │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Parameterized SQL Query│ <--- │ MySQL Database          │
-│ (Saves Patient Record) │      │ (Appointments Ledger)   │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Success Booking Status │
-│ & PDF Invoice Egress   │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Clinic Staff Browser<br>(Bootstrap Frontend)"] --> B["PHP Apache Server<br>(Access Checks & CRUD)"]
+    B --> C["MySQL Database<br>(Appointments Ledger)"]
+    C --> D["Parameterized SQL Query<br>(Saves Patient Record)"]
+    D --> E["Success Booking Status<br>& PDF Invoice Egress"]`,
         setup: [
             { cmd: "composer install", desc: "Install PHP security dependencies." },
             { cmd: "php -S localhost:8000", desc: "Start local development server." }
@@ -644,23 +462,11 @@ const projects = [
             { name: "GitHub Widgets Integration", desc: "Integrates dynamically updated repository stats directly into the GitHub profile view." },
             { name: "Standardized Tech Badges", desc: "Uses Shields.io tags to catalog languages, framework versions, and hacker credentials." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ GitHub Profile Visitor │ ---> │ Markdown Readme Layout  │
-│ (Browser Request)      │      │ (Static Elements)       │
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Dynamic Shields.io     │ <--- │ GitHub Profile Actions  │
-│ (Rendered Badges)      │      │ (Telemetry Indicators)  │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Unified Bio Display    │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["GitHub Profile Visitor<br>(Browser Request)"] --> B["Markdown Readme Layout<br>(Static Elements)"]
+    B --> C["GitHub Profile Actions<br>(Telemetry Indicators)"]
+    C --> D["Dynamic Shields.io<br>(Rendered Badges)"]
+    D --> E["Unified Bio Display"]`,
         setup: [
             { cmd: "cat README.md", desc: "View profile structure locally." }
         ],
@@ -686,24 +492,11 @@ const projects = [
             { name: "Machinery Rental Ledger", desc: "Allows farmers to estimate booking costs for tractors, seeders, and harvesters based on rental hours." },
             { name: "Localized Crop Analytics", desc: "Renders historical price charts to help farmers choose the best mandis to sell their yield." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Farmer Web Client      │ ---> │ Django Backend Server   │
-│ (Bootstrap Frontend)   │      │ (Bookings & Forecasting)│
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Mandi Price Regressors │ <--- │ SQLite Database         │
-│ (Forecasts Crop Value) │      │ (Prices & User Logs)    │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Grand Total Booking    │
-│ & Mandi Price charts   │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Farmer Web Client<br>(Bootstrap Frontend)"] --> B["Django Backend Server<br>(Bookings & Forecasting)"]
+    B --> C["SQLite Database<br>(Prices & User Logs)"]
+    C --> D["Mandi Price Regressors<br>(Forecasts Crop Value)"]
+    D --> E["Grand Total Booking<br>& Mandi Price charts"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install Django, scikit-learn, and numpy." },
             { cmd: "python manage.py migrate", desc: "Create database tables." },
@@ -731,24 +524,11 @@ const projects = [
             { name: "Zero-Knowledge Ballot Vetting", desc: "Enables voters to prove their ballot is valid (0 or 1) without revealing their choice." },
             { name: "RSA Digital Signatures", desc: "Authenticates voter identities and prevents ballot stuffing through key checks." }
         ],
-        architecture: `
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Plaintext Ballot (0/1) │ ---> │ Paillier Encryption     │
-│ (Voter Selects Candidate)     │ (NIZKP Proof Generation)│
-└────────────────────────┘      └────────────┬────────────┘
-                                             │
-                                             v
-┌────────────────────────┐      ┌─────────────────────────┐
-│ Secure Decryption      │ <--- │ Homomorphic Tallying    │
-│ (Tellers Decrypt Tally)│      │ (Multiply Ciphertexts)  │
-└───────────┬────────────┘      └─────────────────────────┘
-            │
-            v
-┌────────────────────────┐
-│ Verified Tally Output  │
-│ (Anonymity Maintained) │
-└────────────────────────┘
-`,
+        architecture: `graph TD
+    A["Plaintext Ballot (0/1)<br>(Voter Selects Candidate)"] --> B["Paillier Encryption<br>(NIZKP Proof Generation)"]
+    B --> C["Homomorphic Tallying<br>(Multiply Ciphertexts)"]
+    C --> D["Secure Decryption<br>(Tellers Decrypt Tally)"]
+    D --> E["Verified Tally Output<br>(Anonymity Maintained)"]`,
         setup: [
             { cmd: "pip install -r requirements.txt", desc: "Install sympy, cryptography, and numpy." },
             { cmd: "python vote.py --candidate alice", desc: "Cast homomorphic vote and print ZKP verification status." }
@@ -785,6 +565,8 @@ const generateHtml = (proj) => {
     <meta name="description" content="${proj.desc.substring(0, 150)}...">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="project-style.css">
+    <!-- Mermaid.js for Dynamic System Architecture Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 </head>
 <body>
     <!-- Background Canvas & Grid lines -->
@@ -794,7 +576,10 @@ const generateHtml = (proj) => {
     <!-- Sticky Navbar -->
     <header class="project-page-header glass-panel">
         <div class="container nav-container">
-            <a href="../index.html#projects" class="back-btn">
+            <!-- Left side spacing for balance -->
+            <div style="width: 48px;"></div>
+            
+            <a href="../index.html#projects" class="back-btn-center">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 Back to Registry
             </a>
@@ -840,8 +625,8 @@ const generateHtml = (proj) => {
 
                 <div class="showcase-section">
                     <h2 class="section-title">System Architecture</h2>
-                    <div class="setup-box" style="line-height: 1.25; font-family: var(--font-mono); font-size: 0.75rem;">
-                        <pre style="margin: 0; white-space: pre-wrap; word-break: break-all;">${proj.architecture.trim()}</pre>
+                    <div class="mermaid">
+                        ${proj.architecture.trim()}
                     </div>
                 </div>
 
@@ -974,7 +759,27 @@ const generateHtml = (proj) => {
             const newTheme = current === 'dark' ? 'light' : 'dark';
             setTheme(newTheme);
         });
+
+        // Initialize Mermaid.js
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: 'transparent',
+                primaryColor: 'transparent',
+                primaryTextColor: 'var(--text-primary)',
+                primaryBorderColor: 'var(--accent-cyan)',
+                lineColor: 'var(--text-muted)',
+                secondaryColor: 'var(--accent-purple)',
+                tertiaryColor: 'var(--accent-green)'
+            }
+        });
     </script>
+    <!-- Floating Home Button at Bottom Right -->
+    <a href="../index.html" class="home-btn-bottom-right" aria-label="Go to Homepage">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 2px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Home
+    </a>
 </body>
 </html>
 `;
