@@ -67,4 +67,4 @@ Explore the dedicated showcase subpages:
    ```bash
    python -m http.server 8000
    ```
-4. Open your browser and navigate to `http://localhost:8000`.
+4. Open your browser and navigate to `[https://asthachandel123.github.io/portfolio/]`.
